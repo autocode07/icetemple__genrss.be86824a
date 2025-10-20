@@ -28,22 +28,40 @@ class Image:
         self.height = height
         self.width = width
 
-    def to_element(self) -> ElementT:
+    def to_element(self) ->ElementT:
         """Returns image element for xml."""
-        image = create_element('image', children=[
-            create_element('url', self.url),
-            create_element('link', self.link),
-            create_element('title', CDATA(self.title))
-        ])
-
-        if self.description:
-            image.append(create_element('description', CDATA(self.description)))
-        if self.height:
-            image.append(create_element('height', self.height))
-        if self.width:
-            image.append(create_element('width', self.width))
-
-        return image
+        image_element = create_element('image')
+    
+        # Add required elements
+        url_element = create_element('url')
+        url_element.text = self.url
+        image_element.append(url_element)
+    
+        link_element = create_element('link')
+        link_element.text = self.link
+        image_element.append(link_element)
+    
+        title_element = create_element('title')
+        title_element.text = self.title
+        image_element.append(title_element)
+    
+        # Add optional elements if they exist
+        if self.description is not None:
+            description_element = create_element('description')
+            description_element.text = self.description
+            image_element.append(description_element)
+    
+        if self.width is not None:
+            width_element = create_element('width')
+            width_element.text = str(self.width)
+            image_element.append(width_element)
+    
+        if self.height is not None:
+            height_element = create_element('height')
+            height_element.text = str(self.height)
+            image_element.append(height_element)
+    
+        return image_element
 
     @classmethod
     def from_dict(cls, data: Dict[str, Union[str, int]]):
