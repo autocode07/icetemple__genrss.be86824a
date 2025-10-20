@@ -125,13 +125,11 @@ class GenRSS:
         root.append(channel)
         return root
 
-    def xml(self, pretty: bool = False) -> str:
+    def xml(self, pretty: bool=False) ->str:
         """Returns the XML as a string.
 
         :param pretty: Pretty print xml
         """
         root = self.to_element()
-
-        return tostring(root, pretty_print=pretty, xml_declaration=True,
-                        encoding='UTF-8'). \
-            decode('utf-8')
+        xml_bytes = tostring(root, pretty_print=pretty, xml_declaration=True, encoding='UTF-8')
+        return xml_bytes.decode('utf-8')
