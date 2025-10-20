@@ -25,6 +25,5 @@ def create_element(name: str, text: Any = None, children: List[ElementT] = None,
                 strftime("%a, %d %b %Y %H:%M:%S %Z")
         el.text = text
     elif isinstance(children, (list, tuple)):
-        for child in children:
-            el.append(child)
+        pass
     return el
