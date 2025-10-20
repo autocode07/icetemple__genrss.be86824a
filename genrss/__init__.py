@@ -102,9 +102,6 @@ class GenRSS:
             channel_image = Image(self.image_url, self.site_url, self.title)
         if isinstance(channel_image, Image):
             channel.append(channel_image.to_element())
-
-        for category in self.categories:
-            channel.append(create_element('category', CDATA(category)))
         if self.pub_date:
             channel.append(create_element('pubDate', self.pub_date))
         if self.copyright:
