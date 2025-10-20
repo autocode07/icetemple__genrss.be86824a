@@ -34,29 +34,6 @@ class GenRSS:
     :param generator: Feed generator
     """
 
-    def __init__(self, title: str, site_url: str, feed_url: str, **kwargs):
-        self.title: str = title
-        self.site_url: str = site_url
-        self.feed_url: str = feed_url
-        self.description: str = kwargs.pop('description', self.title)
-        self.image_url: Optional[str] = kwargs.pop('image_url', None)
-        self.image: Optional[Image] = kwargs.pop('image', None)
-        self.author: Optional[str] = kwargs.pop('author', None)
-        self.pub_date: Optional[datetime] = kwargs.pop('pub_date', None)
-        self.copyright: Optional[str] = kwargs.pop('copyright', None)
-        self.language: Optional[str] = kwargs.pop('language', None)
-        self.editor: Optional[str] = kwargs.pop('editor', None)
-        self.webmaster: Optional[str] = kwargs.pop('webmaster', None)
-        self.docs_url: Optional[str] = kwargs.pop('docs_url', None)
-        self.categories: List[str] = kwargs.pop('categories', [])
-        self.items: List[Item] = kwargs.pop('items', [])
-        self.generator: str = kwargs.pop('generator', RSS_DEFAULT_GENERATOR)
-        self.root_version: str = '2.0'
-        self.root_nsmap: Dict[str, str] = {
-            'atom': 'http://www.w3.org/2005/Atom',
-            'dc': 'http://purl.org/dc/elements/1.1/'
-        }
-
     def item(self, title: str, **kwargs):
         """Adds item to the feed.
 
@@ -82,6 +59,29 @@ class GenRSS:
             as unread
         """
         self.items.append(Item(title, **kwargs))
+
+    def __init__(self, title: str, site_url: str, feed_url: str, **kwargs):
+        self.title: str = title
+        self.site_url: str = site_url
+        self.feed_url: str = feed_url
+        self.description: str = kwargs.pop('description', self.title)
+        self.image_url: Optional[str] = kwargs.pop('image_url', None)
+        self.image: Optional[Image] = kwargs.pop('image', None)
+        self.author: Optional[str] = kwargs.pop('author', None)
+        self.pub_date: Optional[datetime] = kwargs.pop('pub_date', None)
+        self.copyright: Optional[str] = kwargs.pop('copyright', None)
+        self.language: Optional[str] = kwargs.pop('language', None)
+        self.editor: Optional[str] = kwargs.pop('editor', None)
+        self.webmaster: Optional[str] = kwargs.pop('webmaster', None)
+        self.docs_url: Optional[str] = kwargs.pop('docs_url', None)
+        self.categories: List[str] = kwargs.pop('categories', [])
+        self.items: List[Item] = kwargs.pop('items', [])
+        self.generator: str = kwargs.pop('generator', RSS_DEFAULT_GENERATOR)
+        self.root_version: str = '2.0'
+        self.root_nsmap: Dict[str, str] = {
+            'atom': 'http://www.w3.org/2005/Atom',
+            'dc': 'http://purl.org/dc/elements/1.1/'
+        }
 
     def to_element(self) -> ElementT:
         """Returns root element for xml."""
